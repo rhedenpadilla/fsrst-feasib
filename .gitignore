@@ -1,0 +1,29 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs and user outputs (do not retain facial images)
+logs/
+outputs/*
+!outputs/.gitkeep
+
+# Model weights and large binary assets
+*.pth
+*.pt
+*.ckpt
+assets/models/*.task
+
+# IDE settings
+.vscode/
+.idea/

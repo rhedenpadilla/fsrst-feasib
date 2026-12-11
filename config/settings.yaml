@@ -1,0 +1,53 @@
+# Application Configuration for FSRST + MediaPipe Facial Enhancement Prototype
+# All configurable parameters are stored here to avoid magic numbers in Python code.
+
+application:
+  name: "FSRST & MediaPipe Facial Enhancement Prototype"
+  version: "1.0.0"
+  still_image_only: true
+  auto_save_inputs: false  # Privacy rule: never auto-save or retain user facial images
+
+image_io:
+  supported_formats:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+  min_image_width: 32
+  min_image_height: 32
+  min_roi_width: 16
+  min_roi_height: 16
+
+hardware:
+  default_device: "cpu"  # Safe default for ASUS VivoBook X515EP
+  batch_size: 1          # Strict batch size 1 due to MX330 2GB VRAM limit
+  cuda_test_tensor_size: 64
+
+fsrst:
+  repo_path: "external/FSRST"
+  default_config_path: "external/FSRST/configs/sr.yaml"
+  default_nc: 64
+  default_uf: 4
+  default_lr_size: 32
+  default_hr_size: 128
+  official_reference_count: 3
+  experimental_reference_count: 1
+
+mediapipe:
+  default_model_asset: "assets/models/face_landmarker.task"
+  official_model_url: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task"
+  num_faces: 1
+  min_face_detection_confidence: 0.5
+  min_face_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+mask_generation:
+  default_expansion_px: 0     # Positive expands, negative erodes (-30 to +30)
+  default_feather_radius: 15  # Gaussian blur kernel radius for feathered mask (0 to 51)
+  default_overlay_opacity: 0.45
+  overlay_color_bgr: [0, 220, 120]  # Greenish tint in BGR for OpenCV overlay
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  log_file: "app.log"
